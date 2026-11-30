@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolve40x | Pick Agents. Skip The Build.</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0b1120; color: #f8fafc; line-height: 1.6; }
+    header { padding: 24px 8%; border-bottom: 1px solid #1e293b; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: 700; color: #38bdf8; }
+    .badge { background: #1e293b; color: #94a3b8; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; }
+    .hero { padding: 72px 8% 48px; max-width: 960px; }
+    h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 16px; }
+    h1 span { color: #38bdf8; }
+    .hero p { color: #cbd5e1; font-size: 1.1rem; max-width: 680px; margin-bottom: 28px; }
+    .cta-note { display: inline-block; background: #0f172a; border: 1px solid #38bdf8; color: #e0f2fe; padding: 12px 18px; border-radius: 10px; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px 8% 80px; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 24px; }
+    .card h3 { color: #38bdf8; margin-bottom: 10px; font-size: 1.2rem; }
+    .card p { color: #94a3b8; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Evolve40x</div>
+    <span class="badge">Production AI Agents • Bengaluru</span>
+  </header>
+
+  <section class="hero">
+    <h1>Pick Agents. <span>Skip The Build.</span></h1>
+    <p>Production-grade AI agents deployed in your environment with full logging, human oversight, and rollback. Click the voice assistant widget in the bottom-right corner to test our live AI Receptionist and Custom Agent workflow.</p>
+    <div class="cta-note">🎙️ Live Demo Active: Click the widget in the bottom-right corner to speak or chat.</div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3>AI Receptionist for Hotels & Venues</h3>
+      <p>Answers calls and WhatsApp 24/7 on your existing number, books rooms directly, captures +35% more direct bookings, and goes live in 7 days.</p>
+    </div>
+    <div class="card">
+      <h3>Custom AI Agents for Business</h3>
+      <p>Automates sales, support, and operations workflows in 2–4 weeks with human-in-the-loop escalation and DPDP-aligned security.</p>
+    </div>
+  </section>
+
+  <!-- ElevenLabs Conversational AI Widget -->
+  <elevenlabs-convai agent-id="PASTE_YOUR_NEW_AGENT_ID_HERE"></elevenlabs-convai>
+  <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body>
+</html>
