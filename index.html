@@ -57,7 +57,7 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 64px 24px 100px;
+      padding: 64px 24px 120px;
     }
     .hero {
       max-width: 780px;
@@ -206,6 +206,77 @@
       color: #64748b;
       font-size: 0.85rem;
     }
+
+    /* Custom Floating Robot Voice Widget */
+    #evolve-robo-wrapper {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    @keyframes roboFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.03); }
+    }
+    @keyframes roboSpeak {
+      0%, 100% { transform: translateY(0px) scale(1.04); }
+      50% { transform: translateY(-5px) scale(1.1); }
+    }
+    #evolve-robo-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      background: radial-gradient(circle at 30% 25%, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.85));
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.28);
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: roboFloat 3.2s ease-in-out infinite;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    #evolve-robo-btn:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.42);
+    }
+    #evolve-robo-btn.listening {
+      border-color: #22c55e;
+      box-shadow: 0 0 26px rgba(34, 197, 94, 0.55);
+    }
+    #evolve-robo-btn.speaking {
+      border-color: #818cf8;
+      box-shadow: 0 0 30px rgba(129, 140, 248, 0.65);
+      animation: roboSpeak 0.45s ease-in-out infinite;
+    }
+    #evolve-robo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    #evolve-robo-label {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f8fafc;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.4);
+      transition: background 0.2s ease;
+    }
+    #evolve-robo-label.active {
+      background: #dc2626;
+      border-color: rgba(248, 113, 113, 0.5);
+    }
   </style>
 </head>
 <body>
@@ -219,7 +290,7 @@
       <div class="eyebrow">Enterprise AI Agents • DPDP-Aligned</div>
       <h1>Pick Agents. <span>Skip The Build.</span></h1>
       <p>Production-grade AI agents deployed inside your environment on your data—complete with full audit logging, human oversight, and instant rollback.</p>
-      <div class="cta-box">🎙️ Click the <strong>Evolve40x Assistant</strong> widget in the bottom-right corner to test a live voice or text consultation.</div>
+      <div class="cta-box">🤖 Click the <strong>Evolve40x Assistant</strong> robot in the bottom-right corner to test a live voice consultation.</div>
     </section>
 
     <section class="stats">
@@ -279,8 +350,79 @@
     Evolve40x • Bengaluru, India • Founded by Siya K.S. & Jeneesh Kumar
   </footer>
 
-  <!-- ElevenLabs Conversational AI Widget -->
-  <elevenlabs-convai agent-id="agent_5701m8pq00gwewerc33dmtwrpejp"></elevenlabs-convai>
-  <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+  <!-- Custom Floating Robot Voice Widget -->
+  <div id="evolve-robo-wrapper">
+    <button id="evolve-robo-btn" type="button" aria-label="Talk to Evolve40x AI">
+      <img src="./Evolve40x_robo.png" alt="Evolve40x Voice Assistant" />
+    </button>
+    <button id="evolve-robo-label" type="button">Talk to AI</button>
+  </div>
+
+  <script type="module">
+    import { Conversation } from 'https://esm.sh/@elevenlabs/client';
+
+    const AGENT_ID = 'agent_5701m8pq00gwewerc33dmtwrpejp';
+    const roboBtn = document.getElementById('evolve-robo-btn');
+    const roboLabel = document.getElementById('evolve-robo-label');
+
+    let conversation = null;
+
+    function setIdleState() {
+      roboBtn.classList.remove('listening', 'speaking');
+      roboLabel.classList.remove('active');
+      roboLabel.textContent = 'Talk to AI';
+    }
+
+    async function toggleConversation() {
+      if (conversation) {
+        await conversation.endSession();
+        conversation = null;
+        setIdleState();
+        return;
+      }
+
+      try {
+        roboLabel.textContent = 'Connecting...';
+        await navigator.mediaDevices.getUserMedia({ audio: true });
+
+        conversation = await Conversation.startSession({
+          agentId: AGENT_ID,
+          connectionType: 'webrtc',
+          onConnect: () => {
+            roboBtn.classList.add('listening');
+            roboLabel.classList.add('active');
+            roboLabel.textContent = 'Listening — End';
+          },
+          onDisconnect: () => {
+            conversation = null;
+            setIdleState();
+          },
+          onModeChange: ({ mode }) => {
+            if (mode === 'speaking') {
+              roboBtn.classList.remove('listening');
+              roboBtn.classList.add('speaking');
+              roboLabel.textContent = 'Speaking — End';
+            } else {
+              roboBtn.classList.remove('speaking');
+              roboBtn.classList.add('listening');
+              roboLabel.textContent = 'Listening — End';
+            }
+          },
+          onError: (err) => {
+            console.error('ElevenLabs error:', err);
+            conversation = null;
+            setIdleState();
+          },
+        });
+      } catch (err) {
+        console.error('Microphone or session failed:', err);
+        conversation = null;
+        setIdleState();
+      }
+    }
+
+    roboBtn.addEventListener('click', toggleConversation);
+    roboLabel.addEventListener('click', toggleConversation);
+  </script>
 </body>
 </html>
