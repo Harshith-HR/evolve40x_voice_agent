@@ -8,238 +8,536 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --accent-blue: #0284c7;
+      --accent-indigo: #4f46e5;
+      --accent-soft: #e0f2fe;
+      --success-green: #16a34a;
+      --danger-red: #dc2626;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.16);
+    }
+
     body {
-      background: radial-gradient(circle at 15% 15%, #112240 0%, #070d19 55%, #050811 100%);
-      color: #f8fafc;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(224, 242, 254, 0.75) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(238, 242, 255, 0.7) 0%, transparent 40%),
+        var(--bg-page);
+      color: var(--text-primary);
       line-height: 1.6;
       min-height: 100vh;
     }
+
+    /* Sticky Top Navigation */
     header {
-      padding: 20px 8%;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 18px 8%;
+      border-bottom: 1px solid var(--border-light);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 13, 25, 0.75);
+      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.88);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
+
     .logo {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-indigo));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: #7dd3fc;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 500;
+      font-weight: 600;
     }
+
     .dot {
       width: 8px;
       height: 8px;
       background: #22c55e;
       border-radius: 50%;
-      box-shadow: 0 0 10px #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
     }
+
+    /* Main Content Container */
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 64px 24px 120px;
+      padding: 60px 24px 140px;
     }
+
     .hero {
       max-width: 780px;
-      margin-bottom: 56px;
+      margin-bottom: 52px;
     }
+
     .eyebrow {
-      color: #38bdf8;
-      font-weight: 600;
-      font-size: 0.9rem;
+      display: inline-block;
+      color: var(--accent-blue);
+      background: var(--accent-soft);
+      border: 1px solid #bae6fd;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 12px;
+      letter-spacing: 0.07em;
+      margin-bottom: 16px;
     }
+
     h1 {
-      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      font-size: clamp(2.35rem, 5vw, 3.65rem);
       font-weight: 800;
       line-height: 1.12;
       letter-spacing: -0.03em;
-      margin-bottom: 20px;
+      color: var(--text-primary);
+      margin-bottom: 18px;
     }
+
     h1 span {
-      background: linear-gradient(90deg, #38bdf8, #6366f1);
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-indigo));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
     .hero p {
-      color: #cbd5e1;
+      color: var(--text-secondary);
       font-size: 1.12rem;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
+      max-width: 680px;
     }
+
     .cta-box {
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.14));
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #e0f2fe;
+      background: var(--bg-surface);
+      border: 1px solid #bae6fd;
+      color: var(--text-primary);
       padding: 14px 20px;
-      border-radius: 12px;
+      border-radius: 14px;
       font-size: 0.95rem;
       font-weight: 500;
-      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.15);
+      box-shadow: var(--shadow-md);
     }
+
+    .cta-box strong {
+      color: var(--accent-blue);
+    }
+
+    /* Metrics Strip */
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
       margin-bottom: 48px;
     }
+
     .stat-card {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 14px;
-      padding: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
     .stat-num {
-      font-size: 1.75rem;
+      font-size: 1.85rem;
       font-weight: 800;
-      color: #38bdf8;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin-bottom: 4px;
     }
+
     .stat-label {
-      color: #94a3b8;
-      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
     }
+
+    /* Solution Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 24px;
       margin-bottom: 48px;
     }
+
     .card {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      border-radius: 16px;
-      padding: 28px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
+
     .card:hover {
       transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.45);
+      border-color: #7dd3fc;
+      box-shadow: var(--shadow-md);
     }
+
     .card-tag {
       display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
-      padding: 4px 10px;
-      border-radius: 6px;
+      color: var(--accent-blue);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 7px;
       margin-bottom: 14px;
     }
+
     .card h3 {
-      color: #f8fafc;
-      margin-bottom: 12px;
-      font-size: 1.25rem;
-    }
-    .card p {
-      color: #94a3b8;
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-    }
-    .card ul {
-      list-style: none;
-      color: #cbd5e1;
-      font-size: 0.9rem;
-    }
-    .card ul li {
-      padding: 4px 0;
-    }
-    .card ul li::before {
-      content: "✓ ";
-      color: #38bdf8;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      font-size: 1.28rem;
       font-weight: 700;
     }
-    .try-box {
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px dashed rgba(148, 163, 184, 0.28);
-      border-radius: 16px;
-      padding: 24px 28px;
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
     }
+
+    .card ul {
+      list-style: none;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+    }
+
+    .card ul li {
+      padding: 5px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card ul li::before {
+      content: "✓";
+      color: var(--accent-blue);
+      font-weight: 800;
+    }
+
+    /* Sample Prompts Box */
+    .try-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
     .try-box h4 {
       font-size: 1rem;
-      color: #e2e8f0;
-      margin-bottom: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
     }
+
     .prompts {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
+
     .prompt-pill {
-      background: #0f172a;
-      border: 1px solid #334155;
-      color: #cbd5e1;
-      padding: 8px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      padding: 9px 15px;
       border-radius: 999px;
-      font-size: 0.86rem;
-    }
-    footer {
-      border-top: 1px solid rgba(148, 163, 184, 0.12);
-      padding: 24px 8%;
-      text-align: center;
-      color: #64748b;
-      font-size: 0.85rem;
+      font-size: 0.87rem;
+      font-weight: 500;
     }
 
-    /* Custom Floating Robot Voice Widget */
+    footer {
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      padding: 24px 8%;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* ============================================================
+       CUSTOM FLOATING ROBOT & WHATSAPP-STYLE LIVE CHAT PANEL
+       ============================================================ */
     #evolve-robo-wrapper {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      bottom: 22px;
+      right: 22px;
       z-index: 9999;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 8px;
+      gap: 12px;
     }
+
+    /* Standard Wide Chat Window */
+    #evolve-chat-panel {
+      width: 400px;
+      max-width: calc(100vw - 32px);
+      background: #ffffff;
+      border: 1px solid var(--border-medium);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      animation: panelSlideUp 0.22s ease-out;
+    }
+
+    #evolve-chat-panel.open {
+      display: flex;
+    }
+
+    @keyframes panelSlideUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Chat Header */
+    .evolve-chat-header {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .evolve-chat-agent {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .evolve-chat-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px;
+      object-fit: contain;
+    }
+
+    .evolve-chat-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .evolve-chat-status {
+      font-size: 0.76rem;
+      color: #e0f2fe;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .evolve-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .evolve-chat-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .evolve-chat-close:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Scrollable Chat Body (WhatsApp-like conversation layout) */
+    #evolve-transcript-box {
+      height: 330px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding: 14px 14px 16px;
+      background-color: #f1f5f9;
+      background-image: radial-gradient(#cbd5e1 0.65px, transparent 0.65px);
+      background-size: 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .evolve-empty-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-light);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin: auto 8px;
+    }
+
+    .evolve-bubble-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 84%;
+    }
+
+    .evolve-bubble-row.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .evolve-bubble-row.ai {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .evolve-sender {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+      padding: 0 4px;
+    }
+
+    .evolve-msg {
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.87rem;
+      line-height: 1.45;
+      word-break: break-word;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    .evolve-bubble-row.user .evolve-msg {
+      background: #dcfce7;
+      border: 1px solid #bbf7d0;
+      color: #052e16;
+      border-bottom-right-radius: 4px;
+    }
+
+    .evolve-bubble-row.ai .evolve-msg {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
+    }
+
+    .evolve-time {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      padding: 0 4px;
+    }
+
+    /* Chat Footer Bar */
+    .evolve-chat-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .evolve-end-mini {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .evolve-end-mini:hover {
+      background: #fecaca;
+    }
+
+    /* Floating Robot Launcher */
     .evolve-controls {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
+
     @keyframes roboFloat {
       0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-7px) scale(1.03); }
+      50% { transform: translateY(-6px) scale(1.02); }
     }
+
     @keyframes roboSpeak {
-      0%, 100% { transform: translateY(0px) scale(1.04); }
-      50% { transform: translateY(-5px) scale(1.1); }
+      0%, 100% { transform: translateY(0px) scale(1.03); }
+      50% { transform: translateY(-4px) scale(1.08); }
     }
+
     #evolve-robo-btn {
-      width: 96px;
-      height: 96px;
-      border-radius: 26px;
-      border: 2px solid rgba(56, 189, 248, 0.45);
-      background: radial-gradient(circle at 30% 25%, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.85));
-      backdrop-filter: blur(12px);
-      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.28);
+      width: 88px;
+      height: 88px;
+      border-radius: 24px;
+      border: 2px solid #bae6fd;
+      background: linear-gradient(145deg, #ffffff, #f1f5f9);
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.18);
       padding: 6px;
       cursor: pointer;
       display: flex;
@@ -248,75 +546,50 @@
       animation: roboFloat 3.2s ease-in-out infinite;
       transition: box-shadow 0.25s ease, border-color 0.25s ease;
     }
+
     #evolve-robo-btn:hover {
-      border-color: #38bdf8;
-      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.42);
+      border-color: var(--accent-blue);
+      box-shadow: 0 14px 32px rgba(2, 132, 199, 0.28);
     }
+
     #evolve-robo-btn.listening {
       border-color: #22c55e;
-      box-shadow: 0 0 26px rgba(34, 197, 94, 0.55);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2), 0 12px 26px rgba(22, 163, 74, 0.25);
     }
+
     #evolve-robo-btn.speaking {
-      border-color: #818cf8;
-      box-shadow: 0 0 30px rgba(129, 140, 248, 0.65);
+      border-color: var(--accent-indigo);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.2), 0 12px 28px rgba(79, 70, 229, 0.28);
       animation: roboSpeak 0.45s ease-in-out infinite;
     }
+
     #evolve-robo-btn img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       pointer-events: none;
     }
+
     #evolve-robo-label {
       padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: none;
       cursor: pointer;
       font-size: 12px;
       font-weight: 600;
-      color: #f8fafc;
-      background: linear-gradient(135deg, #0284c7, #4f46e5);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.4);
-      transition: background 0.2s ease;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+      transition: background 0.2s ease, transform 0.15s ease;
     }
+
+    #evolve-robo-label:hover {
+      transform: translateY(-1px);
+    }
+
     #evolve-robo-label.active {
-      background: #dc2626;
-      border-color: rgba(248, 113, 113, 0.5);
-    }
-    #evolve-transcript-box {
-      width: 320px;
-      max-height: 230px;
-      overflow-y: auto;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 14px;
-      padding: 12px;
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.84rem;
-      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.25);
-    }
-    #evolve-transcript-box.open {
-      display: flex;
-    }
-    .evolve-msg {
-      padding: 8px 10px;
-      border-radius: 10px;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-    .evolve-msg.user {
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: #e0f2fe;
-      align-self: flex-end;
-    }
-    .evolve-msg.ai {
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      color: #f8fafc;
-      align-self: flex-start;
+      background: var(--danger-red);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
     }
   </style>
 </head>
@@ -391,9 +664,33 @@
     Evolve40x • Bengaluru, India • Founded by Siya K.S. & Jeneesh Kumar
   </footer>
 
-  <!-- Custom Floating Robot Voice Widget -->
+  <!-- Custom Floating Robot & Wide Chat Interface -->
   <div id="evolve-robo-wrapper">
-    <div id="evolve-transcript-box" aria-live="polite"></div>
+    <div id="evolve-chat-panel" role="region" aria-label="Evolve40x Live Conversation">
+      <div class="evolve-chat-header">
+        <div class="evolve-chat-agent">
+          <img class="evolve-chat-avatar" src="./Evolve40x_robo.png" alt="Evolve40x AI" />
+          <div>
+            <div class="evolve-chat-title">Evolve40x Assistant</div>
+            <div class="evolve-chat-status">
+              <span class="evolve-status-dot"></span>
+              <span id="evolve-header-status">Ready to connect</span>
+            </div>
+          </div>
+        </div>
+        <button id="evolve-chat-close" class="evolve-chat-close" type="button" aria-label="Minimize chat">✕</button>
+      </div>
+
+      <div id="evolve-transcript-box" aria-live="polite">
+        <div class="evolve-empty-hint">Live voice transcript will appear here as you speak.</div>
+      </div>
+
+      <div class="evolve-chat-footer">
+        <span id="evolve-footer-hint">Mic active during live call</span>
+        <button id="evolve-end-mini" class="evolve-end-mini" type="button" style="display:none;">End Call</button>
+      </div>
+    </div>
+
     <div class="evolve-controls">
       <button id="evolve-robo-btn" type="button" aria-label="Talk to Evolve40x AI">
         <img src="./Evolve40x_robo.png" alt="Evolve40x Voice Assistant" />
@@ -408,18 +705,99 @@
     const AGENT_ID = 'agent_5701m8pq00gwewerc33dmtwrpejp';
     const roboBtn = document.getElementById('evolve-robo-btn');
     const roboLabel = document.getElementById('evolve-robo-label');
+    const chatPanel = document.getElementById('evolve-chat-panel');
+    const chatClose = document.getElementById('evolve-chat-close');
     const transcriptBox = document.getElementById('evolve-transcript-box');
+    const headerStatus = document.getElementById('evolve-header-status');
+    const footerHint = document.getElementById('evolve-footer-hint');
+    const endMiniBtn = document.getElementById('evolve-end-mini');
 
     let conversation = null;
     let isBusy = false;
 
-    function appendMessage(role, text) {
-      if (!text) return;
-      transcriptBox.classList.add('open');
-      const div = document.createElement('div');
-      div.className = `evolve-msg ${role === 'user' ? 'user' : 'ai'}`;
-      div.textContent = `${role === 'user' ? 'You' : 'Evolve40x AI'}: ${text}`;
-      transcriptBox.appendChild(div);
+    /**
+     * Converts spoken digit words ("nine eight six...") and email words
+     * ("john at gmail dot com") into clean numeric & email formatting.
+     */
+    function normalizeTranscriptText(raw) {
+      if (!raw) return '';
+      let text = raw;
+
+      const digitMap = {
+        zero: '0', oh: '0',
+        one: '1', two: '2', three: '3', four: '4', five: '5',
+        six: '6', seven: '7', eight: '8', nine: '9'
+      };
+
+      // Handle "double X" / "triple X" before single digits
+      text = text.replace(/\bdouble\s+(zero|oh|one|two|three|four|five|six|seven|eight|nine)\b/gi, (_, w) => {
+        const d = digitMap[w.toLowerCase()];
+        return d ? d + d : _;
+      });
+      text = text.replace(/\btriple\s+(zero|oh|one|two|three|four|five|six|seven|eight|nine)\b/gi, (_, w) => {
+        const d = digitMap[w.toLowerCase()];
+        return d ? d + d + d : _;
+      });
+
+      // Convert sequences of 3 or more consecutive number words into digits
+      text = text.replace(
+        /\b(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)(?:[\s,-]+(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)){2,}\b/gi,
+        (seq) => seq.split(/[\s,-]+/).map(w => digitMap[w.toLowerCase()] ?? w).join('')
+      );
+
+      // Convert "plus nine one" / "plus 91" country code prefix
+      text = text.replace(/\bplus\s*(91|1|44|971)\b/gi, '+$1');
+
+      // Normalize spoken email tokens when surrounded by email-like words
+      text = text.replace(
+        /\b([a-z0-9._-]+)\s+(?:at|@)\s+([a-z0-9-]+)(?:\s+(?:dot|\.)\s+([a-z]{2,10}))+\b/gi,
+        (match) => match
+          .replace(/\s+at\s+/gi, '@')
+          .replace(/\s+dot\s+/gi, '.')
+          .replace(/\s+underscore\s+/gi, '_')
+          .replace(/\s+(?:hyphen|dash)\s+/gi, '-')
+          .replace(/\s+/g, '')
+          .toLowerCase()
+      );
+
+      // Clean leftover "dot com / dot in / dot co dot in" in email handles
+      text = text.replace(/([a-z0-9._-]+@[a-z0-9.-]+)\s+dot\s+(com|in|org|net|io|co\.in)\b/gi, '$1.$2');
+
+      return text;
+    }
+
+    function formatTime() {
+      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function appendMessage(role, rawText) {
+      const cleaned = normalizeTranscriptText(rawText);
+      if (!cleaned) return;
+
+      const emptyHint = transcriptBox.querySelector('.evolve-empty-hint');
+      if (emptyHint) emptyHint.remove();
+
+      chatPanel.classList.add('open');
+
+      const row = document.createElement('div');
+      row.className = `evolve-bubble-row ${role === 'user' ? 'user' : 'ai'}`;
+
+      const sender = document.createElement('div');
+      sender.className = 'evolve-sender';
+      sender.textContent = role === 'user' ? 'You' : 'Evolve40x AI';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'evolve-msg';
+      bubble.textContent = cleaned;
+
+      const time = document.createElement('div');
+      time.className = 'evolve-time';
+      time.textContent = formatTime();
+
+      row.appendChild(sender);
+      row.appendChild(bubble);
+      row.appendChild(time);
+      transcriptBox.appendChild(row);
       transcriptBox.scrollTop = transcriptBox.scrollHeight;
     }
 
@@ -427,6 +805,17 @@
       roboBtn.classList.remove('listening', 'speaking');
       roboLabel.classList.remove('active');
       roboLabel.textContent = 'Talk to AI';
+      headerStatus.textContent = 'Call ended';
+      footerHint.textContent = 'Click robot to start a new call';
+      endMiniBtn.style.display = 'none';
+    }
+
+    async function endActiveCall() {
+      if (!conversation) return;
+      roboLabel.textContent = 'Ending...';
+      await conversation.endSession();
+      conversation = null;
+      setIdleState();
     }
 
     async function toggleConversation(event) {
@@ -437,36 +826,38 @@
 
       try {
         if (conversation) {
-          roboLabel.textContent = 'Ending...';
-          await conversation.endSession();
-          conversation = null;
-          setIdleState();
+          await endActiveCall();
           return;
         }
 
-        transcriptBox.innerHTML = '';
+        transcriptBox.innerHTML = '<div class="evolve-empty-hint">Connecting to Evolve40x Assistant...</div>';
+        chatPanel.classList.add('open');
         roboLabel.textContent = 'Connecting...';
+        headerStatus.textContent = 'Connecting...';
+
         await navigator.mediaDevices.getUserMedia({ audio: true });
 
         conversation = await Conversation.startSession({
           agentId: AGENT_ID,
           connectionType: 'webrtc',
           onConnect: () => {
-            transcriptBox.classList.add('open');
+            const hint = transcriptBox.querySelector('.evolve-empty-hint');
+            if (hint) hint.textContent = 'Connected — start speaking anytime.';
             roboBtn.classList.add('listening');
             roboLabel.classList.add('active');
             roboLabel.textContent = 'Listening — End';
+            headerStatus.textContent = 'Live • Listening';
+            footerHint.textContent = 'Voice & live transcript active';
+            endMiniBtn.style.display = 'inline-block';
           },
           onMessage: (payload) => {
-            console.log('ElevenLabs message event:', payload);
             const text = payload?.message || payload?.text || payload?.transcript || '';
             const source = payload?.source || payload?.role || 'ai';
             if (text) {
               appendMessage(source === 'user' ? 'user' : 'ai', text);
             }
           },
-          onDisconnect: (info) => {
-            console.log('Session disconnected:', info);
+          onDisconnect: () => {
             conversation = null;
             setIdleState();
           },
@@ -475,10 +866,12 @@
               roboBtn.classList.remove('listening');
               roboBtn.classList.add('speaking');
               roboLabel.textContent = 'Speaking — End';
+              headerStatus.textContent = 'Live • Speaking';
             } else {
               roboBtn.classList.remove('speaking');
               roboBtn.classList.add('listening');
               roboLabel.textContent = 'Listening — End';
+              headerStatus.textContent = 'Live • Listening';
             }
           },
           onError: (err) => {
@@ -498,6 +891,20 @@
 
     roboBtn.addEventListener('click', toggleConversation);
     roboLabel.addEventListener('click', toggleConversation);
+    endMiniBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (isBusy) return;
+      isBusy = true;
+      try {
+        await endActiveCall();
+      } finally {
+        isBusy = false;
+      }
+    });
+    chatClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      chatPanel.classList.remove('open');
+    });
   </script>
 </body>
 </html>
