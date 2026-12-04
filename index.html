@@ -215,6 +215,12 @@
       z-index: 9999;
       display: flex;
       flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .evolve-controls {
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 8px;
     }
@@ -276,6 +282,41 @@
     #evolve-robo-label.active {
       background: #dc2626;
       border-color: rgba(248, 113, 113, 0.5);
+    }
+    #evolve-transcript-box {
+      width: 320px;
+      max-height: 230px;
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.25);
+    }
+    #evolve-transcript-box.open {
+      display: flex;
+    }
+    .evolve-msg {
+      padding: 8px 10px;
+      border-radius: 10px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .evolve-msg.user {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #e0f2fe;
+      align-self: flex-end;
+    }
+    .evolve-msg.ai {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #f8fafc;
+      align-self: flex-start;
     }
   </style>
 </head>
@@ -352,10 +393,13 @@
 
   <!-- Custom Floating Robot Voice Widget -->
   <div id="evolve-robo-wrapper">
-    <button id="evolve-robo-btn" type="button" aria-label="Talk to Evolve40x AI">
-      <img src="./Evolve40x_robo.png" alt="Evolve40x Voice Assistant" />
-    </button>
-    <button id="evolve-robo-label" type="button">Talk to AI</button>
+    <div id="evolve-transcript-box" aria-live="polite"></div>
+    <div class="evolve-controls">
+      <button id="evolve-robo-btn" type="button" aria-label="Talk to Evolve40x AI">
+        <img src="./Evolve40x_robo.png" alt="Evolve40x Voice Assistant" />
+      </button>
+      <button id="evolve-robo-label" type="button">Talk to AI</button>
+    </div>
   </div>
 
   <script type="module">
@@ -364,8 +408,20 @@
     const AGENT_ID = 'agent_5701m8pq00gwewerc33dmtwrpejp';
     const roboBtn = document.getElementById('evolve-robo-btn');
     const roboLabel = document.getElementById('evolve-robo-label');
+    const transcriptBox = document.getElementById('evolve-transcript-box');
 
     let conversation = null;
+    let isBusy = false;
+
+    function appendMessage(role, text) {
+      if (!text) return;
+      transcriptBox.classList.add('open');
+      const div = document.createElement('div');
+      div.className = `evolve-msg ${role === 'user' ? 'user' : 'ai'}`;
+      div.textContent = `${role === 'user' ? 'You' : 'Evolve40x AI'}: ${text}`;
+      transcriptBox.appendChild(div);
+      transcriptBox.scrollTop = transcriptBox.scrollHeight;
+    }
 
     function setIdleState() {
       roboBtn.classList.remove('listening', 'speaking');
@@ -373,15 +429,22 @@
       roboLabel.textContent = 'Talk to AI';
     }
 
-    async function toggleConversation() {
-      if (conversation) {
-        await conversation.endSession();
-        conversation = null;
-        setIdleState();
-        return;
-      }
+    async function toggleConversation(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (isBusy) return;
+      isBusy = true;
 
       try {
+        if (conversation) {
+          roboLabel.textContent = 'Ending...';
+          await conversation.endSession();
+          conversation = null;
+          setIdleState();
+          return;
+        }
+
+        transcriptBox.innerHTML = '';
         roboLabel.textContent = 'Connecting...';
         await navigator.mediaDevices.getUserMedia({ audio: true });
 
@@ -389,11 +452,21 @@
           agentId: AGENT_ID,
           connectionType: 'webrtc',
           onConnect: () => {
+            transcriptBox.classList.add('open');
             roboBtn.classList.add('listening');
             roboLabel.classList.add('active');
             roboLabel.textContent = 'Listening — End';
           },
-          onDisconnect: () => {
+          onMessage: (payload) => {
+            console.log('ElevenLabs message event:', payload);
+            const text = payload?.message || payload?.text || payload?.transcript || '';
+            const source = payload?.source || payload?.role || 'ai';
+            if (text) {
+              appendMessage(source === 'user' ? 'user' : 'ai', text);
+            }
+          },
+          onDisconnect: (info) => {
+            console.log('Session disconnected:', info);
             conversation = null;
             setIdleState();
           },
@@ -418,6 +491,8 @@
         console.error('Microphone or session failed:', err);
         conversation = null;
         setIdleState();
+      } finally {
+        isBusy = false;
       }
     }
 
